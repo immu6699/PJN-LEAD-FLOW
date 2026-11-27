@@ -407,6 +407,6 @@ export function findBestMatchingTemplate(
 export function buildWhatsAppUrl(normalizedPhone: string, message: string): string {
   const cleanPhone = normalizedPhone.replace(/\D/g, '');
   const encoded = encodeURIComponent(message);
-  return `https://web.whatsapp.com/send?phone=${cleanPhone}&text=${encoded}`;
+  return `https://api.whatsapp.com/send?phone=${cleanPhone}&text=${encoded}`;
 }
 

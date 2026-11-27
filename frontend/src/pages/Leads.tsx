@@ -136,8 +136,11 @@ export const Leads: React.FC = () => {
     const message = renderTemplate(defaultTemplate, lead);
     const targetPhone = lead.normalizedWhatsApp || lead.normalizedPhone || '';
     const url = buildWhatsAppUrl(targetPhone, message);
-    window.open(url, '_blank');
-    showToast(`WhatsApp Click-to-Chat pre-filled for ${lead.businessName}.`);
+    const waWin = window.open(url, '_blank');
+    if (!waWin || waWin.closed || typeof waWin.closed === 'undefined') {
+      window.location.href = url;
+    }
+    showToast(`WhatsApp Click-to-Chat opened for ${lead.businessName}.`);
   };
 
   const handleRetryMessage = async (lead: Lead) => {

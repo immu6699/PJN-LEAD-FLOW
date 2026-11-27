@@ -90,7 +90,10 @@ export const OutreachMode: React.FC = () => {
       const res = await outreachService.openWhatsApp(sessionData.lead.id, customMessage);
 
       // Open WhatsApp pre-filled link in new browser tab
-      window.open(res.whatsAppUrl, '_blank');
+      const waWin = window.open(res.whatsAppUrl, '_blank');
+      if (!waWin || waWin.closed || typeof waWin.closed === 'undefined') {
+        window.location.href = res.whatsAppUrl;
+      }
 
       showToast('WhatsApp opened with pre-filled message! Message is populated in WhatsApp chat.');
 

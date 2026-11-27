@@ -75,7 +75,11 @@ export const ManualLeadModal: React.FC<ManualLeadModalProps> = ({
       }
 
       if (whatsappTargetUrl) {
-        window.open(whatsappTargetUrl, '_blank');
+        const waWin = window.open(whatsappTargetUrl, '_blank');
+        if (!waWin || waWin.closed || typeof waWin.closed === 'undefined') {
+          // If popup blocker blocked the new tab, redirect directly
+          window.location.href = whatsappTargetUrl;
+        }
         showToast(`Lead '${leadName}' created & WhatsApp opened!`, 'success');
       } else {
         showToast(`Lead '${leadName}' created successfully.`, 'success');

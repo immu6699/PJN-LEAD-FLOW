@@ -45,7 +45,7 @@ describe('PJN LeadFlow Engine Unit Tests', () => {
 
     test('Generates valid WhatsApp click-to-chat URL', () => {
       const url = buildWhatsAppUrl('971566445055', 'Hi Decor N More LLC');
-      expect(url).toBe('https://web.whatsapp.com/send?phone=971566445055&text=Hi%20Decor%20N%20More%20LLC');
+      expect(url).toBe('https://api.whatsapp.com/send?phone=971566445055&text=Hi%20Decor%20N%20More%20LLC');
     });
 
     test('Matches category template dynamically', () => {
